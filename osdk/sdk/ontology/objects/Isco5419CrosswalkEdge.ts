@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotUnit } from './RobotUnit.js';
-import type { PostCheckLog } from './PostCheckLog.js';
+import type { Isco5419ConceptNode } from './Isco5419ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PatrolAssignment {
+export namespace Isco5419CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedRobotId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'patrolZoneCode'
-    | 'scheduledEnd'
-    | 'scheduledStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRobot: RobotUnit.ObjectSet;
-    readonly postCheckLogs: $SingleLinkAccessor<PostCheckLog>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5419ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedRobotId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedRobotId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace PatrolAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PatrolAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatrolZoneCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patrolZoneCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PatrolAssignment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PatrolAssignment, PatrolAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5419CrosswalkEdge, Isco5419CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatrolAssignment.Props = keyof PatrolAssignment.Props,
-  > = $Osdk.Instance<PatrolAssignment, OPTIONS, K>;
+    K extends keyof Isco5419CrosswalkEdge.Props = keyof Isco5419CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5419CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatrolAssignment.Props = keyof PatrolAssignment.Props,
+    K extends keyof Isco5419CrosswalkEdge.Props = keyof Isco5419CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PatrolAssignment extends $ObjectTypeDefinition {
+export interface Isco5419CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PatrolAssignment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5419CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PatrolAssignment.ObjectSet;
-    props: PatrolAssignment.Props;
-    linksType: PatrolAssignment.Links;
-    strictProps: PatrolAssignment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PatrolAssignment';
-    description: 'A protective patrol assignment record managed by the practice, linking a patrol zone to a scheduled time window and assigned robot unit.';
-    displayName: 'Patrol Assignment';
+    objectSet: Isco5419CrosswalkEdge.ObjectSet;
+    props: Isco5419CrosswalkEdge.Props;
+    linksType: Isco5419CrosswalkEdge.Links;
+    strictProps: Isco5419CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5419CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5419 concepts to external registries.';
+    displayName: 'ISCO-5419 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface PatrolAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRobot: $ObjectMetadata.Link<RobotUnit, true>;
-      postCheckLogs: $ObjectMetadata.Link<PostCheckLog, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5419ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedRobotId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedRobotId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface PatrolAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PatrolAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatrolZoneCode'
+       *   display name: 'OntologyVerificationState'
        */
-      patrolZoneCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PatrolAssignment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PatrolAssignment';
+    rid: 'ri.Isco5419CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PatrolAssignment = {
+export const Isco5419CrosswalkEdge = {
   type: 'object',
-  apiName: 'PatrolAssignment',
+  apiName: 'Isco5419CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PatrolAssignment',
+    rid: 'ri.Isco5419CrosswalkEdge',
   },
-} satisfies PatrolAssignment & { internalDoNotUseMetadata: { rid: string } } as PatrolAssignment;
+} satisfies Isco5419CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5419CrosswalkEdge;

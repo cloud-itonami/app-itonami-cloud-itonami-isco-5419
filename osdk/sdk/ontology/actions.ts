@@ -1,5 +1,3 @@
-export { approveGovernorAction } from './actions/approveGovernorAction.js';
-export { createPatrolAssignment } from './actions/createPatrolAssignment.js';
-export { fileIncidentReport } from './actions/fileIncidentReport.js';
-export { logPostCheck } from './actions/logPostCheck.js';
-export { sealAuditEntry } from './actions/sealAuditEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
